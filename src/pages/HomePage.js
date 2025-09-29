@@ -21,7 +21,7 @@ const HomePage = () => {
       <section className="featured-products">
         <div className="container">
           <h2>Featured Products</h2>
-          <ProductList selectedCategory="All" />
+          <ProductList selectedCategory="All" onCategoryChange={() => {}} />
         </div>
       </section>
 

@@ -6,9 +6,9 @@ export const products = [
     mrp: 999,
     price: 599,
     discount: 40,
-    image: "https://via.placeholder.com/300x400/ffffff/000000?text=White+T-Shirt",
+    image: "https://media.istockphoto.com/id/1163083366/photo/indian-traditional-kurti-with-flower-design-pattern.jpg?s=612x612&w=0&k=20&c=gNgPM0sOA6A64W1hD2lC1vLhx4r6_or2Juza-6lL_2U=",
     sizes: ["M", "L", "XL", "XXL"],
-    category: "T-Shirts",
+    category: "Kurtis",
     description: "Premium quality cotton t-shirt with a comfortable fit. Perfect for everyday wear.",
     inStock: false
   },
@@ -18,9 +18,9 @@ export const products = [
     mrp: 2499,
     price: 1799,
     discount: 28,
-    image: "https://via.placeholder.com/300x400/4169E1/ffffff?text=Blue+Jeans",
+    image: "https://media.istockphoto.com/id/1163083366/photo/indian-traditional-kurti-with-flower-design-pattern.jpg?s=612x612&w=0&k=20&c=gNgPM0sOA6A64W1hD2lC1vLhx4r6_or2Juza-6lL_2U=",
     sizes: ["M", "L", "XL", "XXL"],
-    category: "Jeans",
+    category: "Kurtis",
     description: "Classic denim jeans with a modern slim fit. Made from 100% cotton denim.",
     inStock: true
   },

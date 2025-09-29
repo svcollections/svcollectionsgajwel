@@ -34,7 +34,10 @@ const ProductListing = () => {
           </div>
 
           <div className="main-content">
-            <ProductList selectedCategory={selectedCategory} />
+            <ProductList 
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+            />
           </div>
         </div>
       </div>

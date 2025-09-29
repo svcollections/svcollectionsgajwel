@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import ProductCard from './ProductCard';
 import { products, categories } from '../data/products';
 import './ProductList.css';
 
-const ProductList = ({ selectedCategory = 'All' }) => {
+const ProductList = ({ selectedCategory = 'All', onCategoryChange }) => {
   const [sortBy, setSortBy] = useState('name');
-  const [filteredProducts, setFilteredProducts] = useState(products);
+  const [baseProducts, setBaseProducts] = useState(products);
 
   const handleSort = (sortType) => {
     setSortBy(sortType);
-    const sorted = [...filteredProducts].sort((a, b) => {
+    const sorted = [...filteredAndSortedProducts].sort((a, b) => {
       switch (sortType) {
         case 'price-low':
           return a.price - b.price;
@@ -21,12 +21,14 @@ const ProductList = ({ selectedCategory = 'All' }) => {
           return 0;
       }
     });
-    setFilteredProducts(sorted);
+    setBaseProducts(sorted);
   };
 
-  const filteredAndSortedProducts = filteredProducts
-    .filter(product => selectedCategory === 'All' || product.category === selectedCategory)
-    .sort((a, b) => {
+  const filteredAndSortedProducts = useMemo(() => {
+    const filtered = baseProducts.filter(product => 
+      selectedCategory === 'All' || product.category === selectedCategory
+    );
+    const sorted = [...filtered].sort((a, b) => {
       switch (sortBy) {
         case 'price-low':
           return a.price - b.price;
@@ -38,6 +40,8 @@ const ProductList = ({ selectedCategory = 'All' }) => {
           return 0;
       }
     });
+    return sorted;
+  }, [baseProducts, selectedCategory, sortBy]);
 
   return (
     <div className="product-list-container">
@@ -47,13 +51,11 @@ const ProductList = ({ selectedCategory = 'All' }) => {
           <div className="category-filter">
             <label>Category:</label>
             <select 
-              value={selectedCategory} 
-              onChange={(e) => setFilteredProducts(products)}
+              value={selectedCategory}
+              onChange={(e) => onCategoryChange ? onCategoryChange(e.target.value) : undefined}
             >
               {categories.map(category => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
+                <option key={category} value={category}>{category}</option>
               ))}
             </select>
           </div>
